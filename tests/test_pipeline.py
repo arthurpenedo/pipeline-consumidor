@@ -92,6 +92,14 @@ def test_cli_ranking_com_banco_sem_camada_ouro(tmp_path, capsys):
     assert "camada ouro" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("conteudo", [b"a,b\n1,2\n", b"Regi\xe3o;UF\n1;SP\n", b""])
+def test_cli_csv_com_formato_errado_falha_com_mensagem_e_sem_traceback(tmp_path, capsys, conteudo):
+    csv = tmp_path / "ruim.csv"
+    csv.write_bytes(conteudo)
+    assert main(["rodar", "--csv", str(csv), "--db", str(tmp_path / "x.duckdb")]) == 1
+    assert "O pipeline falhou" in capsys.readouterr().err
+
+
 def test_cli_arquivo_inexistente(tmp_path, capsys):
     assert main(["rodar", "--csv", str(tmp_path / "nada.csv"), "--db", str(tmp_path / "x.duckdb")]) == 1
     assert "não encontrado" in capsys.readouterr().err
