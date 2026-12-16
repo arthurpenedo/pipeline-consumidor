@@ -19,6 +19,8 @@ Testes de qualidade (`dbt build` roda modelos e testes juntos): `not_null`, `uni
 Os dados da amostra são **fictícios** (copiados do [reclamacoes-radar](https://github.com/arthurpenedo/reclamacoes-radar)); com um CSV oficial do consumidor.gov.br (`--csv`), as mesmas camadas valem.
 
 ## Como rodar
+
+Para ver a versão instalada: `pipeline-consumidor --version`.
 ```bash
 pip install -e ".[dev]"
 pipeline-consumidor rodar                       # constrói as camadas e roda os testes
