@@ -10,13 +10,14 @@ from pathlib import Path
 
 import duckdb
 
-from . import runner
+from . import __version__, runner
 
 
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="pipeline-consumidor")
+    parser.add_argument("--version", action="version", version=f"pipeline-consumidor {__version__}")
     sub = parser.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("rodar", help="constrói bronze, prata e ouro e roda os testes de qualidade")
     p.add_argument("--csv", type=Path, default=runner.CSV_PADRAO)
