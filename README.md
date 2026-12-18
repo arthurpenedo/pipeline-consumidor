@@ -14,7 +14,7 @@ Testes de qualidade (`dbt build` roda modelos e testes juntos): `not_null`, `uni
 ## Resultado medido (amostra sintética de 600 reclamações, 1 execução local)
 - `dbt build`: 4 modelos + 11 testes, **15 de 15 passaram** em cerca de 1,4 s.
 - Linhas: bronze 600 → prata 600 → ouro 7 empresas e 24 linhas na série mensal.
-- Os 17 testes em Python (`pytest`) incluem entradas estragadas (nota 9, UF "XX", 3 de 4 datas inválidas) e conferem que o pipeline **falha** nelas.
+- Os 18 testes em Python (`pytest`) incluem entradas estragadas (nota 9, UF "XX", 3 de 4 datas inválidas) e conferem que o pipeline **falha** nelas.
 
 Os dados da amostra são **fictícios** (copiados do [reclamacoes-radar](https://github.com/arthurpenedo/reclamacoes-radar)); com um CSV oficial do consumidor.gov.br (`--csv`), as mesmas camadas valem.
 
